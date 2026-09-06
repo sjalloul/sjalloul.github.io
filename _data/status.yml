@@ -1,6 +1,9 @@
 # Short, dated status notes.
 # Add new entries at the TOP (most recent first) — the homepage callout
 # always shows the first entry, and /status/ lists the full history.
+- date: "2026-09-06"
+  text: "It feels like fall already — the kids are back to school, and I'm settling back into a routine."
+
 - date: "2026-07-26"
   text: "Enjoying summer half-Fridays with the kids, catching up on some writing, and picking up Rust."
 
