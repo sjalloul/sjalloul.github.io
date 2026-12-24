@@ -16,7 +16,7 @@ description: Selected platform, architecture, and organisational work in connect
     <div class="work">
       {%- for item in site.data.work -%}
       <a class="work__item" href="{{ item.link | default: '/work/' | relative_url }}">
-        <span class="work__idx">{{ forloop.index | prepend: '0' | slice: -2, 2 }}</span>
+        <svg class="work__station" aria-hidden="true"><use href="#i-station"/></svg>
         <span>
           <span class="work__title">{{ item.title }}</span>
           <p class="work__desc">{{ item.summary }}</p>
@@ -24,7 +24,7 @@ description: Selected platform, architecture, and organisational work in connect
             {%- for t in item.tags -%}<span class="tag">{{ t }}</span>{%- endfor -%}
           </span>
         </span>
-        <span class="work__arrow" aria-hidden="true">→</span>
+        <svg class="work__go" aria-hidden="true"><use href="#i-arrow"/></svg>
       </a>
       {%- endfor -%}
     </div>

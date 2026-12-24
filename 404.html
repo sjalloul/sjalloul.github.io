@@ -5,13 +5,18 @@ permalink: /404.html
 ---
 <section class="hero">
   <div class="wrap">
-    <span class="eyebrow">Error 404 · Flatline</span>
-    <h1 class="hero__lede">No signal <em>on this one.</em></h1>
-    <p class="hero__sub">The page you're after doesn't exist, or has moved. Let's get you back to a working trace.</p>
+    <span class="eyebrow">Error 404 · Off the chart</span>
+    <h1 class="hero__name name-mark">Off the chart</h1>
+    <p class="hero__sub">This page isn't on any of our soundings — it may have moved, or never existed.
+      Let's set a course back to known waters.</p>
     <div class="btn-row">
-      <a class="btn btn--accent" href="{{ '/' | relative_url }}">← Back home</a>
-      <a class="btn" href="{{ '/writing/' | relative_url }}">Read the writing</a>
+      <a class="btn btn--accent" href="{{ '/' | relative_url }}">Back home <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      <a class="btn btn--ghost" href="{{ '/writing/' | relative_url }}">Read the writing</a>
     </div>
-    {% include pulse.html %}
+    <svg class="sounding" viewBox="0 0 1200 60" preserveAspectRatio="none" aria-hidden="true">
+      <line class="s-surface" x1="0" y1="10" x2="1200" y2="10"/>
+      <path class="s-grad" d="M80,10 V16 M280,10 V16 M480,10 V16 M680,10 V16 M880,10 V16 M1080,10 V16"/>
+      <path class="s-floor" d="M0,36 L140,34 Q230,30 320,52 Q400,66 470,56 Q540,46 600,24 Q650,10 710,22 Q760,32 830,50 Q900,66 980,52 Q1050,42 1120,34 L1200,36"/>
+    </svg>
   </div>
 </section>

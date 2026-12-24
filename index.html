@@ -5,39 +5,31 @@ description: Software engineering leader building safety-critical, connected med
 ---
 
 <!-- ============ HERO ============ -->
-<section class="hero">
-  <div class="wrap hero__grid">
-    <div class="hero__content">
-      <span class="eyebrow">Engineering leadership · Regulated software · Citizen of the world</span>
-      <h1 class="hero__lede">I build connected medical software <em>and the teams that ship it.</em></h1>
-      <p class="hero__sub">
-        Accomplished {{ site.author.role }}. Two decades from application code to
-        safety-critical embedded systems — most recently leading the platforms that keep
-        cardiac patients monitored and clinicians connected.
-      </p>
-
-      <div class="hero__meta">
-        <span><b>Now</b> Open to new roles — embedded, medical device & product security</span>
-        <span><b>Focus</b> Embedded Linux · OTA · IEC 62304</span>
-        <span><b>Also</b> Mentoring · writing · diagrams-as-code</span>
-        <span><b>Based</b> {{ site.author.location }}</span>
-      </div>
-
-      {% include pulse.html %}
-      {% include pulse-scroll.html %}
-    </div>
+<section class="hero" id="top">
+  <div class="hero__atmo" id="atmo" aria-hidden="true"></div>
+  <div class="wrap">
+    <span class="eyebrow rise">Engineering leadership · Regulated software · Greater Boston</span>
+    <h1 class="hero__name name-mark rise">{{ site.author.name }}</h1>
+    <p class="hero__role rise">{{ site.author.role }}</p>
+    <p class="hero__sub rise">Two decades from application code to safety-critical embedded systems, most recently
+      leading the platforms that keep cardiac patients monitored and clinicians connected.</p>
+    <dl class="hero__meta rise">
+      <div><dt>Now</dt><dd>Open to new roles — embedded, medical device &amp; product security</dd></div>
+      <div><dt>Focus</dt><dd>Embedded Linux · OTA · IEC 62304</dd></div>
+      <div><dt>Based</dt><dd>{{ site.author.location }}</dd></div>
+    </dl>
+    <svg class="sounding rise" viewBox="0 0 1200 60" preserveAspectRatio="none" role="img" aria-label="An echo-sounder profile of the sea floor">
+      <line class="s-surface" x1="0" y1="10" x2="1200" y2="10"/>
+      <path class="s-grad" d="M80,10 V16 M280,10 V16 M480,10 V16 M680,10 V16 M880,10 V16 M1080,10 V16"/>
+      <path class="s-floor" d="M0,36 L140,34 Q230,30 320,52 Q400,66 470,56 Q540,46 600,24 Q650,10 710,22 Q760,32 830,50 Q900,66 980,52 Q1050,42 1120,34 L1200,36"/>
+    </svg>
   </div>
-
-  <a href="#work" class="scroll-cue" id="scroll-cue" aria-label="Scroll to see more">
-    <span class="scroll-cue__label">Scroll</span>
-    <span class="scroll-cue__chevron" aria-hidden="true"></span>
-  </a>
 </section>
 
 <!-- ============ WORK ============ -->
 <section class="section" id="work" data-nav-section="work">
   <div class="wrap">
-    <header class="section__head">
+    <header class="section__head rise">
       <span class="eyebrow">Selected work</span>
       <h2 class="section__title">Things I've helped ship</h2>
       <p>A sample of platform, architecture, and organisational work — the connective tissue behind
@@ -46,8 +38,8 @@ description: Software engineering leader building safety-critical, connected med
 
     <div class="work">
       {%- for item in site.data.work limit: 4 -%}
-      <a class="work__item" href="{{ item.link | default: '/work/' | relative_url }}">
-        <span class="work__idx">{{ forloop.index | prepend: '0' | slice: -2, 2 }}</span>
+      <a class="work__item rise" href="{{ item.link | default: '/work/' | relative_url }}">
+        <svg class="work__station" aria-hidden="true"><use href="#i-station"/></svg>
         <span>
           <span class="work__title">{{ item.title }}</span>
           <p class="work__desc">{{ item.summary }}</p>
@@ -55,28 +47,28 @@ description: Software engineering leader building safety-critical, connected med
             {%- for t in item.tags -%}<span class="tag">{{ t }}</span>{%- endfor -%}
           </span>
         </span>
-        <span class="work__arrow" aria-hidden="true">→</span>
+        <svg class="work__go" aria-hidden="true"><use href="#i-arrow"/></svg>
       </a>
       {%- endfor -%}
     </div>
 
-    <a class="more-link" href="{{ '/work/' | relative_url }}">See all work</a>
+    <a class="more-link rise" href="{{ '/work/' | relative_url }}">See all work <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
   </div>
 </section>
 
 <!-- ============ WRITING ============ -->
 <section class="section" id="writing" data-nav-section="writing">
   <div class="wrap">
-    <header class="section__head">
+    <header class="section__head rise">
       <span class="eyebrow">Writing</span>
-      <h2 class="section__title">Notes on software, leadership & the craft</h2>
+      <h2 class="section__title">Notes on software, leadership &amp; the craft</h2>
       <p>Essays on software engineering, thought leadership, and the long work of building a
         software organisation that lasts.</p>
     </header>
 
     <div class="posts">
       {%- for post in site.posts limit: 4 -%}
-      <a class="post-row" href="{{ post.url | relative_url }}">
+      <a class="post-row rise" href="{{ post.url | relative_url }}">
         <div class="post-row__meta">
           {{ post.date | date: "%b %-d, %Y" }}
           <span class="post-row__cat">{{ post.category | default: "Essay" }}</span>
@@ -89,25 +81,24 @@ description: Software engineering leader building safety-critical, connected med
       {%- endfor -%}
     </div>
 
-    <a class="more-link" href="{{ '/writing/' | relative_url }}">Read the archive</a>
+    <a class="more-link rise" href="{{ '/writing/' | relative_url }}">Read the archive <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
   </div>
 </section>
 
-
-<!-- ============ CV CTA ============ -->
-<section class="section" id="cv-cta" data-nav-section="cv">
+<!-- ============ CV CTA (navy depth band) ============ -->
+<div class="band" id="cv-cta" data-nav-section="cv">
   <div class="wrap">
-    <header class="section__head">
-      <span class="eyebrow">Curriculum vitae</span>
-      <h2 class="section__title">The long version</h2>
-      <p>Roles, the systems behind them, and the throughline from application developer to
-        engineering leader in regulated medical devices.</p>
-    </header>
-    <div class="btn-row">
-      <a class="btn btn--accent" href="{{ '/cv/' | relative_url }}">Read the CV →</a>
-      {% if site.author.github %}<a class="btn" href="https://github.com/{{ site.author.github }}">GitHub ↗</a>{% endif %}
-    </div>
+    <section class="section">
+      <header class="section__head rise">
+        <span class="eyebrow">Curriculum vitae</span>
+        <h2 class="section__title">The long version</h2>
+        <p>Roles, the systems behind them, and the throughline from application developer to
+          engineering leader in regulated medical devices.</p>
+      </header>
+      <div class="btn-row rise">
+        <a class="btn btn--accent" href="{{ '/cv/' | relative_url }}">Read the CV <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        {% if site.author.github %}<a class="btn" href="https://github.com/{{ site.author.github }}">GitHub <svg aria-hidden="true"><use href="#i-ext"/></svg></a>{% endif %}
+      </div>
+    </section>
   </div>
-</section>
-
-{% include nav-spy.html %}
+</div>

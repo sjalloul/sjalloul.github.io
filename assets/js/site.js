@@ -1,0 +1,58 @@
+(function () {
+  var rm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // scroll progress
+  var bar = document.getElementById('progress');
+  function prog() {
+    if (!bar) return;
+    var h = document.documentElement;
+    var max = h.scrollHeight - h.clientHeight;
+    bar.style.width = (max > 0 ? (h.scrollTop / max) * 100 : 0) + '%';
+  }
+
+  // hero atmosphere parallax
+  var atmo = document.getElementById('atmo');
+  function para() { if (rm || !atmo) return; atmo.style.transform = 'translateY(' + (window.scrollY * 0.12) + 'px)'; }
+
+  window.addEventListener('scroll', function () { prog(); para(); }, { passive: true });
+  window.addEventListener('resize', prog);
+  prog();
+
+  // reveal on scroll (once); hero children stagger on load
+  var rises = [].slice.call(document.querySelectorAll('.rise'));
+  if (rm || !('IntersectionObserver' in window)) {
+    rises.forEach(function (el) { el.classList.add('in'); });
+  } else {
+    var hero = [].slice.call(document.querySelectorAll('.hero .rise'));
+    hero.forEach(function (el, i) { setTimeout(function () { el.classList.add('in'); }, 120 + i * 110); });
+    var io = new IntersectionObserver(function (ents) {
+      ents.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+    }, { threshold: 0.12, rootMargin: '0px 0px -8% 0px' });
+    rises.forEach(function (el) { if (hero.indexOf(el) === -1) io.observe(el); });
+  }
+
+  // active-section nav + compass needle
+  var needle = document.getElementById('needle');
+  var links = [].slice.call(document.querySelectorAll('.nav a[data-nav]'));
+  var map = {}; links.forEach(function (a) { map[a.getAttribute('data-nav')] = a; });
+  var angles = { work: 0, writing: 90, cv: 180, status: 270 };
+  var sections = [].slice.call(document.querySelectorAll('[data-nav-section]'));
+  if (sections.length && ('IntersectionObserver' in window)) {
+    var so = new IntersectionObserver(function (ents) {
+      ents.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        var k = e.target.getAttribute('data-nav-section');
+        links.forEach(function (a) { a.classList.remove('is-inview'); });
+        if (map[k]) map[k].classList.add('is-inview');
+        if (needle && angles[k] != null) needle.style.transform = 'rotate(' + angles[k] + 'deg)';
+      });
+    }, { rootMargin: '-45% 0px -45% 0px', threshold: 0 });
+    sections.forEach(function (s) { so.observe(s); });
+  }
+
+  // homepage scroll cue
+  var cue = document.getElementById('scroll-cue');
+  if (cue) {
+    window.addEventListener('scroll', function () { cue.classList.toggle('is-hidden', window.scrollY > 80); }, { passive: true });
+  }
+})();
