@@ -7,7 +7,7 @@ roles:
     sector: "Medical Devices"
     points:
       - "Led technical direction and delivery across OTA updates, remote-monitoring connectivity, and the regulated software lifecycle (IEC 62304, FDA §524B cybersecurity)."
-      - "Led a team of 11 engineers plus an offshore delivery partner, after three years driving the same mission as Principal TPM. Role eliminated in a reorganization."
+      - "Led a team of 11 engineers plus an offshore delivery partner, after three years driving the same mission as Principal TPM."
 
   - when: "Jan 2023 — May 2026"
     duration: "3 yrs 5 mos"
