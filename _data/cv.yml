@@ -1,12 +1,13 @@
 # Sourced from LinkedIn (sjalloul). Update here when your history changes.
 roles:
-  - when: "May 2026 — Present"
+  - when: "May 2026 — Nov 2026"
+    duration: "7 mos"
     role: "Manager, Software Engineering — Applied Science & AI"
     org: "Johnson & Johnson MedTech (Abiomed)"
     sector: "Medical Devices"
     points:
-      - "Own technical direction and delivery for the team, continuing work on OTA updates, remote-monitoring connectivity, and regulated software lifecycle (IEC 62304)."
-      - "Promoted into engineering leadership after three years driving the same mission as Principal TPM."
+      - "Led technical direction and delivery across OTA updates, remote-monitoring connectivity, and the regulated software lifecycle (IEC 62304, FDA §524B cybersecurity)."
+      - "Led a team of 11 engineers plus an offshore delivery partner, after three years driving the same mission as Principal TPM. Role eliminated in a reorganization."
 
   - when: "Jan 2023 — May 2026"
     duration: "3 yrs 5 mos"
