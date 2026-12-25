@@ -87,6 +87,7 @@ a{ color:inherit; text-underline-offset:3px; text-decoration-thickness:1px; }
 .depthfield .glab{ font-family:var(--f-ui); font-size:8px; fill:var(--muted); opacity:.4; letter-spacing:.04em; }
 .depthfield .iso200{ fill:none; stroke:var(--accent); stroke-width:1; opacity:.3; }
 .depthfield .iso1000{ fill:none; stroke:var(--accent); stroke-width:1; opacity:.4; }
+.depthfield .dring{ fill:none; stroke:var(--accent); stroke-width:1; }  /* concentric depth rings (opacity per ring) */
 .depthfield .landmass{ fill:color-mix(in srgb, var(--sand) 60%, transparent); stroke:none; }
 .depthfield .coast{ fill:none; stroke:var(--accent); stroke-width:1; opacity:.4; stroke-linejoin:round; stroke-linecap:round; }
 .depthfield .sound text{ font-family:var(--f-mono); font-size:9px; fill:var(--accent-ink); opacity:.45; letter-spacing:.02em; }
