@@ -10,11 +10,15 @@
     bar.style.width = (max > 0 ? (h.scrollTop / max) * 100 : 0) + '%';
   }
 
-  // hero atmosphere parallax
+  // --- parallax depth hierarchy (slowest in back, natural in front) ---
+  // back: the chart background recedes slowly as you scroll
+  var depth = document.querySelector('.depthfield');
+  function bg() { if (rm || !depth) return; depth.style.transform = 'translate3d(0,' + (window.scrollY * -0.04).toFixed(1) + 'px,0)'; }
+  // mid: the hero glow lags the content
   var atmo = document.getElementById('atmo');
-  function para() { if (rm || !atmo) return; atmo.style.transform = 'translateY(' + (window.scrollY * 0.12) + 'px)'; }
+  function para() { if (rm || !atmo) return; atmo.style.transform = 'translateY(' + (window.scrollY * 0.06).toFixed(1) + 'px)'; }
 
-  // hero buoy bobs up and down as you scroll
+  // front: the hero buoy bobs up and down as you scroll
   var buoy = document.getElementById('buoy');
   function bob() {
     if (rm || !buoy) return;
@@ -22,9 +26,9 @@
     buoy.style.transform = 'translateY(' + (Math.sin(t * 0.013) * 12).toFixed(2) + 'px) rotate(' + (Math.cos(t * 0.013) * 2.2).toFixed(2) + 'deg)';
   }
 
-  window.addEventListener('scroll', function () { prog(); para(); bob(); }, { passive: true });
+  window.addEventListener('scroll', function () { prog(); bg(); para(); bob(); }, { passive: true });
   window.addEventListener('resize', prog);
-  prog(); bob();
+  prog(); bg(); bob();
 
   // reveal on scroll (once); hero children stagger on load
   var rises = [].slice.call(document.querySelectorAll('.rise'));

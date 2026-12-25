@@ -75,13 +75,12 @@ a{ color:inherit; text-underline-offset:3px; text-decoration-thickness:1px; }
    ============================================================= */
 .depthfield{
   position:fixed; inset:0; z-index:-2; pointer-events:none;
-  width:100%; height:100%;
-  animation:drift 72s ease-in-out infinite alternate;
-  transform-origin:72% 34%;
+  width:100%; height:100%; will-change:transform;
 }
-.depthfield svg{ width:100%; height:100%; display:block; }
-@keyframes drift{ from{ transform:translate3d(0,0,0) scale(1.03); } to{ transform:translate3d(-22px,16px,0) scale(1.07); } }
-@media (prefers-reduced-motion: reduce){ .depthfield{ animation:none; transform:none; } }
+/* idle drift lives on the svg so the container is free for scroll-parallax */
+.depthfield svg{ width:100%; height:100%; display:block; transform-origin:72% 34%; animation:drift 96s ease-in-out infinite alternate; }
+@keyframes drift{ from{ transform:translate3d(0,0,0) scale(1.03); } to{ transform:translate3d(-20px,14px,0) scale(1.06); } }
+@media (prefers-reduced-motion: reduce){ .depthfield{ transform:none; } .depthfield svg{ animation:none; } }
 .depthfield .z200{ fill:color-mix(in srgb, var(--accent) 5%, transparent); stroke:none; }
 .depthfield .z1000{ fill:color-mix(in srgb, var(--accent) 9%, transparent); stroke:none; }
 .depthfield .grat line{ stroke:var(--line-2); stroke-width:.6; opacity:.3; stroke-dasharray:2 4; }
