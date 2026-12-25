@@ -2,7 +2,8 @@
    Samir Jalloul — design system (Kevex-inspired maritime redesign)
    Palette : warm ivory ground · midnight-navy ink + depth band
              · ocean-blue accent · sea-glass teal highlight · silver lines
-   Type    : Fraunces (display) · Spectral (reading) · Inter (furniture)
+   Type    : Cormorant Garamond (display) · Spectral (reading)
+             · Inter (furniture) · Space Mono (soundings)
    Identity: a faint nautical chart of the Massachusetts coast as the
              site ground — coastline, isobaths, soundings, buoys,
              lighthouses, a compass rose, and vessels under way.
@@ -29,12 +30,12 @@
   --maxw: 74rem;
   --gutter: clamp(1.25rem, 4vw, 3rem);
 
-  --f-display:"Fraunces", Georgia, "Times New Roman", serif;
+  --f-display:"Cormorant Garamond", Georgia, "Times New Roman", serif;
   --f-body:   "Spectral", Georgia, "Times New Roman", serif;
   --f-ui:     "Inter", "Helvetica Neue", system-ui, sans-serif;
   --f-label:  var(--f-ui);                 /* alias kept for existing components */
-  --f-name:   "Fraunces", Georgia, serif;
-  --f-mono:   ui-monospace, "SF Mono", "SFMono-Regular", Menlo, Consolas, monospace;
+  --f-name:   "Cormorant Garamond", Georgia, serif;
+  --f-mono:   "Space Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
 
   --ease: cubic-bezier(.22,.61,.36,1);
 
