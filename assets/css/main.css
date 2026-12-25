@@ -77,10 +77,14 @@ a{ color:inherit; text-underline-offset:3px; text-decoration-thickness:1px; }
   position:fixed; inset:0; z-index:-2; pointer-events:none;
   width:100%; height:100%; will-change:transform;
 }
-/* idle drift lives on the svg so the container is free for scroll-parallax */
-.depthfield svg{ width:100%; height:100%; display:block; transform-origin:72% 34%; animation:drift 96s ease-in-out infinite alternate; }
-@keyframes drift{ from{ transform:translate3d(0,0,0) scale(1.03); } to{ transform:translate3d(-20px,14px,0) scale(1.06); } }
-@media (prefers-reduced-motion: reduce){ .depthfield{ transform:none; } .depthfield svg{ animation:none; } }
+.depthfield svg{ width:100%; height:100%; display:block; }
+/* calm by default: the chart carries no idle loop — it moves only with scroll (site.js) */
+@media (prefers-reduced-motion: reduce){ .depthfield{ transform:none; } }
+
+/* plane separation: a faint ivory veil down the reading column keeps body text
+   legible over the chart while the chart stays visible in the margins */
+body::after{ content:""; position:fixed; inset:0; z-index:-1; pointer-events:none;
+  background:linear-gradient(90deg, transparent 0%, color-mix(in srgb, var(--paper) 30%, transparent) 15%, color-mix(in srgb, var(--paper) 30%, transparent) 85%, transparent 100%); }
 .depthfield .z200{ fill:color-mix(in srgb, var(--accent) 5%, transparent); stroke:none; }
 .depthfield .z1000{ fill:color-mix(in srgb, var(--accent) 9%, transparent); stroke:none; }
 .depthfield .grat line{ stroke:var(--line-2); stroke-width:.6; opacity:.3; stroke-dasharray:2 4; }
@@ -218,6 +222,8 @@ p a:hover,.prose a:hover{ color:var(--accent-ink); }
 @keyframes bw-blink{ 0%,100%{ opacity:1 } 46%{ opacity:.28 } }
 .bw-pulse{ fill:none; stroke:#CB553D; stroke-width:1.4; transform-origin:24px 7px; animation:bw-pulse 1.8s ease-out infinite; }
 @keyframes bw-pulse{ 0%{ transform:scale(.5); opacity:.75 } 70%,100%{ transform:scale(3.4); opacity:0 } }
+/* entrance order: hold the buoy's motion until the hero name has landed */
+.bw-swell,.bw-wave--back,.bw-wave--front,.bw-rock,.bw-light,.bw-pulse{ animation-delay:.7s; }
 @media (prefers-reduced-motion: reduce){
   .bw-swell,.bw-wave--back,.bw-wave--front,.bw-rock,.bw-light,.bw-pulse{ animation:none; }
   .bw-light{ opacity:1; } .bw-pulse{ opacity:0; }

@@ -10,25 +10,39 @@
     bar.style.width = (max > 0 ? (h.scrollTop / max) * 100 : 0) + '%';
   }
 
-  // --- parallax depth hierarchy (slowest in back, natural in front) ---
-  // back: the chart background recedes slowly as you scroll
+  // --- one rAF loop drives all scroll motion (batched reads/writes) ---
+  // depth hierarchy: chart recedes slowest (back), glow lags (mid), buoy leads (front)
   var depth = document.querySelector('.depthfield');
-  function bg() { if (rm || !depth) return; depth.style.transform = 'translate3d(0,' + (window.scrollY * -0.04).toFixed(1) + 'px,0)'; }
-  // mid: the hero glow lags the content
-  var atmo = document.getElementById('atmo');
-  function para() { if (rm || !atmo) return; atmo.style.transform = 'translateY(' + (window.scrollY * 0.06).toFixed(1) + 'px)'; }
+  var atmo  = document.getElementById('atmo');
+  var buoy  = document.getElementById('buoy');
 
-  // front: the hero buoy bobs up and down as you scroll
-  var buoy = document.getElementById('buoy');
-  function bob() {
-    if (rm || !buoy) return;
-    var t = window.scrollY;
-    buoy.style.transform = 'translateY(' + (Math.sin(t * 0.013) * 12).toFixed(2) + 'px) rotate(' + (Math.cos(t * 0.013) * 2.2).toFixed(2) + 'deg)';
+  function applyParallax(y) {
+    if (rm) return;
+    if (depth) depth.style.transform = 'translate3d(0,' + (y * -0.04).toFixed(1) + 'px,0)';
+    if (atmo)  atmo.style.transform  = 'translateY(' + (y * 0.06).toFixed(1) + 'px)';
   }
 
-  window.addEventListener('scroll', function () { prog(); bg(); para(); bob(); }, { passive: true });
-  window.addEventListener('resize', prog);
-  prog(); bg(); bob();
+  // velocity-aware buoy: it bobs while you move and settles when you stop
+  var lastY = window.scrollY, phase = 0, amp = 0, target = 0, raf = null;
+  function frame() {
+    var y = window.scrollY, dy = y - lastY; lastY = y;
+    prog();
+    applyParallax(y);
+    if (!rm && buoy) {
+      if (Math.abs(dy) > 0.1) { phase += dy * 0.03; target = 12; }  // advance bob with scroll distance
+      target *= 0.90;                                               // decay when scrolling stops
+      amp += (target - amp) * 0.12;                                 // ease toward target (settle)
+      buoy.style.transform =
+        'translateY(' + (Math.sin(phase) * amp).toFixed(2) + 'px) rotate(' + (Math.cos(phase) * amp * 0.18).toFixed(2) + 'deg)';
+      if (Math.abs(dy) > 0.1 || amp > 0.05 || target > 0.05) { raf = requestAnimationFrame(frame); return; }
+    }
+    raf = null;
+  }
+  function onScroll() { if (rm) { prog(); return; } if (!raf) raf = requestAnimationFrame(frame); }
+
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', function () { prog(); applyParallax(window.scrollY); });
+  prog(); applyParallax(window.scrollY);
 
   // reveal on scroll (once); hero children stagger on load
   var rises = [].slice.call(document.querySelectorAll('.rise'));
