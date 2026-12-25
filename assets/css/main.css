@@ -75,16 +75,15 @@ a{ color:inherit; text-underline-offset:3px; text-decoration-thickness:1px; }
    ============================================================= */
 .depthfield{
   position:fixed; inset:0; z-index:-2; pointer-events:none;
-  width:100%; height:100%; will-change:transform;
+  width:100%; height:100%; opacity:.42;
 }
 .depthfield svg{ width:100%; height:100%; display:block; }
-/* calm by default: the chart carries no idle loop — it moves only with scroll (site.js) */
-@media (prefers-reduced-motion: reduce){ .depthfield{ transform:none; } }
+/* the chart is a quiet, still backdrop — no idle loop and no scroll motion */
 
-/* plane separation: a faint ivory veil down the reading column keeps body text
-   legible over the chart while the chart stays visible in the margins */
+/* plane separation: an ivory veil down the reading column keeps body text
+   clearly legible over the chart, which stays visible in the margins */
 body::after{ content:""; position:fixed; inset:0; z-index:-1; pointer-events:none;
-  background:linear-gradient(90deg, transparent 0%, color-mix(in srgb, var(--paper) 30%, transparent) 15%, color-mix(in srgb, var(--paper) 30%, transparent) 85%, transparent 100%); }
+  background:linear-gradient(90deg, transparent 0%, color-mix(in srgb, var(--paper) 55%, transparent) 10%, color-mix(in srgb, var(--paper) 55%, transparent) 90%, transparent 100%); }
 .depthfield .z200{ fill:color-mix(in srgb, var(--accent) 5%, transparent); stroke:none; }
 .depthfield .z1000{ fill:color-mix(in srgb, var(--accent) 9%, transparent); stroke:none; }
 .depthfield .grat line{ stroke:var(--line-2); stroke-width:.6; opacity:.3; stroke-dasharray:2 4; }

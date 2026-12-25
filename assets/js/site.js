@@ -11,15 +11,13 @@
   }
 
   // --- one rAF loop drives all scroll motion (batched reads/writes) ---
-  // depth hierarchy: chart recedes slowest (back), glow lags (mid), buoy leads (front)
-  var depth = document.querySelector('.depthfield');
-  var atmo  = document.getElementById('atmo');
-  var buoy  = document.getElementById('buoy');
+  // background chart stays still (calm, non-distracting); glow lags (mid), buoy leads (front)
+  var atmo = document.getElementById('atmo');
+  var buoy = document.getElementById('buoy');
 
   function applyParallax(y) {
-    if (rm) return;
-    if (depth) depth.style.transform = 'translate3d(0,' + (y * -0.04).toFixed(1) + 'px,0)';
-    if (atmo)  atmo.style.transform  = 'translateY(' + (y * 0.06).toFixed(1) + 'px)';
+    if (rm || !atmo) return;
+    atmo.style.transform = 'translateY(' + (y * 0.06).toFixed(1) + 'px)';
   }
 
   // velocity-aware buoy: it bobs while you move and settles when you stop
