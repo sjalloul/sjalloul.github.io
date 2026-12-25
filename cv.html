@@ -24,7 +24,7 @@ description: The long version — roles, systems, and the throughline from appli
     <div class="cv-pin-row">
       <div class="cv-pin-col">
         {%- assign sector_count = site.data.cv.roles | map: "sector" | uniq | size -%}
-        <div class="cv-pin-count">22+<small>years · {{ site.data.cv.roles.size }} roles · 8 companies · {{ sector_count }} sectors</small></div>
+        <div class="cv-pin-count">22+<small>years · <span class="count">{{ site.data.cv.roles.size }}</span> roles · <span class="count">8</span> companies · <span class="count">{{ sector_count }}</span> sectors</small></div>
       </div>
       <div class="cv-pin-scroll">
         {%- for r in site.data.cv.roles -%}

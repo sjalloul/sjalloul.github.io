@@ -11,6 +11,7 @@
 :root{
   --paper:    #EFECE3;
   --paper-2:  #E6E1D3;
+  --sand:     #F6EFDC;   /* Kevex "Land / highlight" */
   --navy:     #0C1C2B;
   --navy-2:   #12324A;
   --ink:      #0C1C2B;
@@ -33,6 +34,7 @@
   --f-ui:     "Inter", "Helvetica Neue", system-ui, sans-serif;
   --f-label:  var(--f-ui);                 /* alias kept for existing components */
   --f-name:   "Fraunces", Georgia, serif;
+  --f-mono:   ui-monospace, "SF Mono", "SFMono-Regular", Menlo, Consolas, monospace;
 
   --ease: cubic-bezier(.22,.61,.36,1);
 
@@ -81,20 +83,20 @@ a{ color:inherit; text-underline-offset:3px; text-decoration-thickness:1px; }
 @media (prefers-reduced-motion: reduce){ .depthfield{ animation:none; transform:none; } }
 .depthfield .z200{ fill:color-mix(in srgb, var(--accent) 5%, transparent); stroke:none; }
 .depthfield .z1000{ fill:color-mix(in srgb, var(--accent) 9%, transparent); stroke:none; }
-.depthfield .grat line{ stroke:var(--line-2); stroke-width:.6; opacity:.3; }
+.depthfield .grat line{ stroke:var(--line-2); stroke-width:.6; opacity:.3; stroke-dasharray:2 4; }
 .depthfield .glab{ font-family:var(--f-ui); font-size:8px; fill:var(--muted); opacity:.4; letter-spacing:.04em; }
 .depthfield .iso200{ fill:none; stroke:var(--accent); stroke-width:1; opacity:.3; }
 .depthfield .iso1000{ fill:none; stroke:var(--accent); stroke-width:1; opacity:.4; }
-.depthfield .landmass{ fill:color-mix(in srgb, var(--accent) 6%, transparent); stroke:none; }
+.depthfield .landmass{ fill:color-mix(in srgb, var(--sand) 60%, transparent); stroke:none; }
 .depthfield .coast{ fill:none; stroke:var(--accent); stroke-width:1; opacity:.4; stroke-linejoin:round; stroke-linecap:round; }
-.depthfield .sound text{ font-family:var(--f-body); font-style:italic; font-size:9px; fill:var(--accent-ink); opacity:.4; }
+.depthfield .sound text{ font-family:var(--f-mono); font-size:9px; fill:var(--accent-ink); opacity:.45; letter-spacing:.02em; }
 .depthfield .lights .lt-tower{ fill:var(--accent-ink); opacity:.5; }
 .depthfield .lights .lt-lamp{ fill:var(--accent-2); opacity:.7; }
 .depthfield .lights .lt-ray{ stroke:var(--accent-2); stroke-width:.8; opacity:.3; fill:none; }
 .depthfield .lights .lt-lab{ font-family:var(--f-ui); font-size:7.5px; fill:var(--muted); opacity:.45; }
-.depthfield .buoys .b-can{ fill:#4F8F76; opacity:.5; }
-.depthfield .buoys .b-nun{ fill:#B4553F; opacity:.5; }
-.depthfield .buoys .b-safe{ fill:none; stroke:var(--accent); stroke-width:1; opacity:.5; }
+.depthfield .buoys .b-can{ fill:#3E7D5B; opacity:.55; }   /* Kevex buoy green */
+.depthfield .buoys .b-nun{ fill:#CB553D; opacity:.55; }   /* Kevex buoy red */
+.depthfield .buoys .b-safe{ fill:#E0A43A; stroke:none; opacity:.55; }  /* Kevex buoy amber */
 .depthfield .buoys .b-stick{ stroke:var(--ink-soft); stroke-width:.7; opacity:.4; }
 .depthfield .buoys .b-top{ fill:var(--ink-soft); opacity:.4; }
 .depthfield .moorings circle{ fill:var(--accent-2); opacity:.3; }
@@ -119,6 +121,7 @@ a{ color:inherit; text-underline-offset:3px; text-decoration-thickness:1px; }
   display:inline-block; margin:0 0 1.1rem;
 }
 .mono{ font-family:var(--f-ui); }
+.count{ font-family:var(--f-mono); font-variant-numeric:tabular-nums; letter-spacing:.01em; color:var(--accent-ink); }  /* Kevex: soundings in mono for counts */
 
 h1,h2,h3,h4{ font-family:var(--f-display); font-weight:580; line-height:1.08; letter-spacing:-0.01em; color:var(--ink); margin:0 0 .55em; }
 h2{ font-size:var(--step-2); }

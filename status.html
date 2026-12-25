@@ -8,7 +8,7 @@ description: Short, dated notes on what I'm currently focused on — updated per
   <div class="wrap">
     <header class="section__head">
       {%- assign status_count = site.data.status | size -%}
-      <span class="eyebrow">Status · {{ status_count }} update{% unless status_count == 1 %}s{% endunless %}</span>
+      <span class="eyebrow">Status · <span class="count">{{ status_count }}</span> update{% unless status_count == 1 %}s{% endunless %}</span>
       <h1 class="section__title">Status</h1>
       <p>Short, dated notes on what I'm currently focused on. Updated periodically; kept here as a
         running archive rather than overwritten.</p>
