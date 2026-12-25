@@ -194,12 +194,35 @@ p a:hover,.prose a:hover{ color:var(--accent-ink); }
 .hero__meta dt{ font-size:.64rem; letter-spacing:.1em; text-transform:uppercase; color:var(--accent); }
 .hero__meta dd{ margin:0; color:var(--ink); font-weight:500; }
 
-/* echo-sounder horizon */
-.sounding{ width:100%; height:clamp(44px,7vw,62px); margin-top:2.6rem; display:block; color:var(--accent); overflow:visible; }
-.sounding .s-surface,.sounding .s-grad{ stroke:var(--line-2); stroke-width:1; fill:none; }
-.sounding .s-floor{ fill:none; stroke:var(--accent); stroke-width:1.6; stroke-linecap:round; stroke-linejoin:round; stroke-dasharray:1500; stroke-dashoffset:1500; animation:draw 2.4s var(--ease) .6s forwards; }
-@keyframes draw{ to{ stroke-dashoffset:0 } }
-@media (prefers-reduced-motion: reduce){ .sounding .s-floor{ animation:none; stroke-dashoffset:0; } }
+/* buoy on water — bobs on scroll, waves drift, red beacon pulses */
+.buoy-water{ position:relative; width:100%; height:clamp(100px,13vw,132px); margin-top:2.6rem; overflow:hidden; }
+.buoy-water .bw-water{ position:absolute; inset:0; width:100%; height:100%; overflow:visible; }
+.bw-fill{ fill:color-mix(in srgb, var(--accent) 16%, transparent); }
+.bw-surface{ fill:none; stroke:var(--accent); stroke-width:1.4; opacity:.6; }
+.bw-surface--back{ stroke:color-mix(in srgb, var(--accent) 45%, var(--line-2)); stroke-width:1.2; opacity:.85; }
+.bw-swell{ animation:bw-swell 5s ease-in-out infinite; }
+@keyframes bw-swell{ 0%,100%{ transform:translateY(0) } 50%{ transform:translateY(3px) } }
+.bw-wave--back{ animation:bw-drift 7s linear infinite; }
+.bw-wave--front{ animation:bw-drift 11s linear infinite reverse; }
+@keyframes bw-drift{ from{ transform:translateX(0) } to{ transform:translateX(-240px) } }
+.bw-buoy{ position:absolute; left:61%; top:4%; width:46px; will-change:transform; }
+.bw-buoy svg{ width:46px; height:70px; display:block; overflow:visible; }
+.bw-rock{ transform-origin:24px 54px; animation:bw-rock 4.2s ease-in-out infinite; }
+@keyframes bw-rock{ 0%,100%{ transform:rotate(-5deg) } 50%{ transform:rotate(5deg) } }
+.bw-body{ fill:var(--accent); }
+.bw-band{ fill:var(--paper); }
+.bw-top{ fill:var(--accent-ink); }
+.bw-mast{ stroke:var(--accent-ink); stroke-width:1.6; stroke-linecap:round; }
+.bw-sub{ fill:color-mix(in srgb, var(--accent) 45%, transparent); }
+.bw-reflect{ fill:color-mix(in srgb, var(--accent) 22%, transparent); }
+.bw-light{ fill:#CB553D; animation:bw-blink 1.8s ease-in-out infinite; }
+@keyframes bw-blink{ 0%,100%{ opacity:1 } 46%{ opacity:.28 } }
+.bw-pulse{ fill:none; stroke:#CB553D; stroke-width:1.4; transform-origin:24px 7px; animation:bw-pulse 1.8s ease-out infinite; }
+@keyframes bw-pulse{ 0%{ transform:scale(.5); opacity:.75 } 70%,100%{ transform:scale(3.4); opacity:0 } }
+@media (prefers-reduced-motion: reduce){
+  .bw-swell,.bw-wave--back,.bw-wave--front,.bw-rock,.bw-light,.bw-pulse{ animation:none; }
+  .bw-light{ opacity:1; } .bw-pulse{ opacity:0; }
+}
 
 /* homepage scroll cue (kept, re-themed) */
 .scroll-cue{ position:fixed; left:50%; bottom:clamp(1.1rem,4vw,1.8rem); transform:translateX(-50%); z-index:40;

@@ -14,9 +14,17 @@
   var atmo = document.getElementById('atmo');
   function para() { if (rm || !atmo) return; atmo.style.transform = 'translateY(' + (window.scrollY * 0.12) + 'px)'; }
 
-  window.addEventListener('scroll', function () { prog(); para(); }, { passive: true });
+  // hero buoy bobs up and down as you scroll
+  var buoy = document.getElementById('buoy');
+  function bob() {
+    if (rm || !buoy) return;
+    var t = window.scrollY;
+    buoy.style.transform = 'translateY(' + (Math.sin(t * 0.013) * 12).toFixed(2) + 'px) rotate(' + (Math.cos(t * 0.013) * 2.2).toFixed(2) + 'deg)';
+  }
+
+  window.addEventListener('scroll', function () { prog(); para(); bob(); }, { passive: true });
   window.addEventListener('resize', prog);
-  prog();
+  prog(); bob();
 
   // reveal on scroll (once); hero children stagger on load
   var rises = [].slice.call(document.querySelectorAll('.rise'));

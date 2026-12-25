@@ -18,11 +18,29 @@ description: Software engineering leader building safety-critical, connected med
       <div><dt>Focus</dt><dd>Embedded Linux · OTA · IEC 62304</dd></div>
       <div><dt>Based</dt><dd>{{ site.author.location }}</dd></div>
     </dl>
-    <svg class="sounding rise" viewBox="0 0 1200 60" preserveAspectRatio="none" role="img" aria-label="An echo-sounder profile of the sea floor">
-      <line class="s-surface" x1="0" y1="10" x2="1200" y2="10"/>
-      <path class="s-grad" d="M80,10 V16 M280,10 V16 M480,10 V16 M680,10 V16 M880,10 V16 M1080,10 V16"/>
-      <path class="s-floor" d="M0,36 L140,34 Q230,30 320,52 Q400,66 470,56 Q540,46 600,24 Q650,10 710,22 Q760,32 830,50 Q900,66 980,52 Q1050,42 1120,34 L1200,36"/>
-    </svg>
+    <div class="buoy-water rise" aria-hidden="true">
+      <svg class="bw-water" viewBox="0 0 1200 128" preserveAspectRatio="none">
+        <g class="bw-swell">
+          <path class="bw-fill" d="M-240,70 C-120,60 0,80 120,70 C240,60 360,80 480,70 C600,60 720,80 840,70 C960,60 1080,80 1200,70 C1320,60 1440,80 1560,70 L1560,128 L-240,128 Z"/>
+          <g class="bw-wave bw-wave--back"><path class="bw-surface bw-surface--back" d="M-240,80 C-120,72 0,88 120,80 C240,72 360,88 480,80 C600,72 720,88 840,80 C960,72 1080,88 1200,80 C1320,72 1440,88 1560,80"/></g>
+          <g class="bw-wave bw-wave--front"><path class="bw-surface" d="M-240,70 C-120,60 0,80 120,70 C240,60 360,80 480,70 C600,60 720,80 840,70 C960,60 1080,80 1200,70 C1320,60 1440,80 1560,70"/></g>
+        </g>
+      </svg>
+      <span class="bw-buoy" id="buoy">
+        <svg viewBox="0 0 48 72" role="img" aria-label="A navigation buoy with a blinking red beacon, floating in water">
+          <ellipse class="bw-reflect" cx="24" cy="60" rx="11" ry="3"/>
+          <path class="bw-sub" d="M16,52 Q24,58 32,52 L31,57 Q24,62 17,57 Z"/>
+          <g class="bw-rock">
+            <circle class="bw-pulse" cx="24" cy="7" r="3.2"/>
+            <circle class="bw-light" cx="24" cy="7" r="3.2"/>
+            <line class="bw-mast" x1="24" y1="10" x2="24" y2="22"/>
+            <path class="bw-top" d="M18,22 L30,22 L24,12 Z"/>
+            <path class="bw-body" d="M16,53 L18,24 L30,24 L32,53 Z"/>
+            <rect class="bw-band" x="16.5" y="35" width="15" height="5"/>
+          </g>
+        </svg>
+      </span>
+    </div>
   </div>
 </section>
 
