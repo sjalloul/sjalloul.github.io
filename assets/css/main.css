@@ -139,7 +139,9 @@ p a:hover,.prose a:hover{ color:var(--accent-ink); }
 /* =============================================================
    Header / nav
    ============================================================= */
-.site-head{ position:sticky; top:0; z-index:50; background:color-mix(in srgb, var(--paper) 84%, transparent); backdrop-filter:blur(9px); border-bottom:1px solid var(--line); }
+.site-head{ position:sticky; top:0; z-index:50; background:color-mix(in srgb, var(--paper) 84%, transparent); backdrop-filter:blur(9px); border-bottom:1px solid var(--line); transition:transform .35s var(--ease); will-change:transform; }
+.site-head--hidden{ transform:translateY(-100%); }
+@media (prefers-reduced-motion: reduce){ .site-head{ transition:none; transform:none !important; } }
 .site-head__inner{ display:flex; align-items:center; justify-content:space-between; gap:1rem; min-height:4.3rem; }
 
 .brand{ position:relative; display:inline-flex; align-items:center; gap:.65rem; text-decoration:none; color:var(--ink); }
@@ -206,6 +208,15 @@ p a:hover,.prose a:hover{ color:var(--accent-ink); }
 @keyframes bw-swell{ 0%,100%{ transform:translateY(0) } 50%{ transform:translateY(3px) } }
 .bw-wave--back{ animation:bw-drift 7s linear infinite; }
 .bw-wave--front{ animation:bw-drift 11s linear infinite reverse; }
+.bw-wave--foam{ animation:bw-drift 9s linear infinite; }
+.bw-foam{ fill:none; stroke:color-mix(in srgb, #fff 55%, var(--channel)); stroke-width:1; opacity:.5; }
+/* water splashing against the buoy — plays only while the page is moving */
+.bw-splash .d{ fill:color-mix(in srgb, #fff 60%, var(--channel)); opacity:0; transform-box:fill-box; transform-origin:center; }
+.buoy-water.is-splashing .bw-splash .dl{ animation:bw-splash-l .55s ease-out infinite; }
+.buoy-water.is-splashing .bw-splash .dr{ animation:bw-splash-r .55s ease-out infinite; }
+.bw-splash .d2{ animation-delay:.14s; } .bw-splash .d3{ animation-delay:.28s; }
+@keyframes bw-splash-l{ 0%{ transform:translate(0,0) scale(.3); opacity:0 } 25%{ opacity:.9 } 100%{ transform:translate(-9px,-16px) scale(1); opacity:0 } }
+@keyframes bw-splash-r{ 0%{ transform:translate(0,0) scale(.3); opacity:0 } 25%{ opacity:.9 } 100%{ transform:translate(9px,-16px) scale(1); opacity:0 } }
 @keyframes bw-drift{ from{ transform:translateX(0) } to{ transform:translateX(-240px) } }
 .bw-buoy{ position:absolute; left:61%; top:4%; width:46px; will-change:transform; }
 .bw-buoy svg{ width:46px; height:70px; display:block; overflow:visible; }
@@ -222,10 +233,10 @@ p a:hover,.prose a:hover{ color:var(--accent-ink); }
 .bw-pulse{ fill:none; stroke:#CB553D; stroke-width:1.4; transform-origin:24px 7px; animation:bw-pulse 1.8s ease-out infinite; }
 @keyframes bw-pulse{ 0%{ transform:scale(.5); opacity:.75 } 70%,100%{ transform:scale(3.4); opacity:0 } }
 /* entrance order: hold the buoy's motion until the hero name has landed */
-.bw-swell,.bw-wave--back,.bw-wave--front,.bw-rock,.bw-light,.bw-pulse{ animation-delay:.7s; }
+.bw-swell,.bw-wave--back,.bw-wave--front,.bw-wave--foam,.bw-rock,.bw-light,.bw-pulse{ animation-delay:.7s; }
 @media (prefers-reduced-motion: reduce){
-  .bw-swell,.bw-wave--back,.bw-wave--front,.bw-rock,.bw-light,.bw-pulse{ animation:none; }
-  .bw-light{ opacity:1; } .bw-pulse{ opacity:0; }
+  .bw-swell,.bw-wave--back,.bw-wave--front,.bw-wave--foam,.bw-rock,.bw-light,.bw-pulse,.bw-splash .d{ animation:none; }
+  .bw-light{ opacity:1; } .bw-pulse{ opacity:0; } .bw-splash .d{ opacity:0; }
 }
 
 /* homepage scroll cue (kept, re-themed) */

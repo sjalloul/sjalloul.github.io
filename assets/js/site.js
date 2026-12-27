@@ -14,6 +14,8 @@
   // background chart stays still (calm, non-distracting); glow lags (mid), buoy leads (front)
   var atmo = document.getElementById('atmo');
   var buoy = document.getElementById('buoy');
+  var buoyWater = document.querySelector('.buoy-water');
+  var header = document.querySelector('.site-head');
 
   function applyParallax(y) {
     if (rm || !atmo) return;
@@ -26,12 +28,18 @@
     var y = window.scrollY, dy = y - lastY; lastY = y;
     prog();
     applyParallax(y);
+    // auto-hide the header on scroll down; bring it back on scroll up or near the top
+    if (!rm && header) {
+      if (y > 140 && dy > 2) header.classList.add('site-head--hidden');
+      else if (dy < -2 || y <= 140) header.classList.remove('site-head--hidden');
+    }
     if (!rm && buoy) {
       if (Math.abs(dy) > 0.1) { phase += dy * 0.03; target = 12; }  // advance bob with scroll distance
       target *= 0.90;                                               // decay when scrolling stops
       amp += (target - amp) * 0.12;                                 // ease toward target (settle)
       buoy.style.transform =
         'translateY(' + (Math.sin(phase) * amp).toFixed(2) + 'px) rotate(' + (Math.cos(phase) * amp * 0.18).toFixed(2) + 'deg)';
+      if (buoyWater) buoyWater.classList.toggle('is-splashing', amp > 3);  // splash while the page moves
       if (Math.abs(dy) > 0.1 || amp > 0.05 || target > 0.05) { raf = requestAnimationFrame(frame); return; }
     }
     raf = null;
